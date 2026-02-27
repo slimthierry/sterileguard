@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand-50: #F0FDFA;
+  --color-brand-100: #CCFBF1;
+  --color-brand-200: #99F6E4;
+  --color-brand-300: #5EEAD4;
+  --color-brand-400: #2DD4BF;
+  --color-brand-500: #0D9488;
+  --color-brand-600: #0D9488;
+  --color-brand-700: #0F766E;
+  --color-brand-800: #115E59;
+  --color-brand-900: #134E4A;
+  --color-brand-950: #042F2E;
+
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fffe;
+  --color-bg-tertiary: #f0fdfa;
+  --color-text-primary: #134E4A;
+  --color-text-secondary: #115E59;
+  --color-text-muted: #5f7a77;
+  --color-border: #CCFBF1;
+  --color-border-strong: #99F6E4;
+
+  --color-surface: #ffffff;
+  --color-surface-hover: #f0fdfa;
+  --color-surface-active: #CCFBF1;
+
+  --color-sidebar-bg: #042F2E;
+  --color-sidebar-text: #CCFBF1;
+  --color-sidebar-hover: #134E4A;
+  --color-sidebar-active: #0D9488;
+
+  --color-status-good: #10b981;
+  --color-status-warning: #f59e0b;
+  --color-status-critical: #ef4444;
+  --color-status-info: #0D9488;
+}
+
+.dark {
+  --color-bg-primary: #042F2E;
+  --color-bg-secondary: #0a3d3b;
+  --color-bg-tertiary: #134E4A;
+  --color-text-primary: #CCFBF1;
+  --color-text-secondary: #99F6E4;
+  --color-text-muted: #5EEAD4;
+  --color-border: #115E59;
+  --color-border-strong: #0F766E;
+
+  --color-surface: #0a3d3b;
+  --color-surface-hover: #134E4A;
+  --color-surface-active: #115E59;
+
+  --color-sidebar-bg: #021716;
+  --color-sidebar-text: #99F6E4;
+  --color-sidebar-hover: #042F2E;
+  --color-sidebar-active: #0D9488;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.sg-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.sg-card:hover {
+  border-color: var(--color-border-strong);
+}
+
+.sg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.sg-badge-good {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.dark .sg-badge-good {
+  background-color: #064e3b;
+  color: #6ee7b7;
+}
+
+.sg-badge-warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.dark .sg-badge-warning {
+  background-color: #78350f;
+  color: #fcd34d;
+}
+
+.sg-badge-critical {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.dark .sg-badge-critical {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.sg-btn-primary {
+  background-color: var(--color-brand-500);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background-color 150ms;
+  border: none;
+  cursor: pointer;
+}
+
+.sg-btn-primary:hover {
+  background-color: var(--color-brand-700);
+}
+
+.sg-input {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-text-primary);
+  width: 100%;
+}
+
+.sg-input:focus {
+  outline: none;
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}

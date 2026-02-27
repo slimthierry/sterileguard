@@ -1,0 +1,22 @@
+{
+  "name": "sterileguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Module SIH de surveillance des infections nosocomiales et traçabilité de stérilisation",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "dev:web": "turbo run dev --filter=@sterileguard/web",
+    "build:web": "turbo run build --filter=@sterileguard/web",
+    "dev:backend": "cd backend && uvicorn app.main:app --reload --port 9500"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

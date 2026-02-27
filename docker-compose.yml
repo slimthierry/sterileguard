@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: sterileguard-postgres
+    environment:
+      POSTGRES_USER: sterileguard
+      POSTGRES_PASSWORD: sterileguard_secret
+      POSTGRES_DB: sterileguard
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sterileguard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: sterileguard-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sterileguard-backend
+    ports:
+      - "9500:9500"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://sterileguard:sterileguard_secret@postgres:5432/sterileguard
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: sterileguard-dev-secret-key-change-in-production
+      ENVIRONMENT: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 9500 --reload
+
+volumes:
+  postgres_data:
+  redis_data:
