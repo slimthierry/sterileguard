@@ -4,7 +4,7 @@ from typing import Optional
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import (
+from app.auth.exceptions import (
     NotFoundException,
     SterilizationException,
     ValidationException,

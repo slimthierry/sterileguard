@@ -3,7 +3,7 @@ from typing import Optional
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import DuplicateException, NotFoundException
+from app.auth.exceptions import DuplicateException, NotFoundException
 from app.models.department_models import Department
 from app.models.infection_models import InfectionCase
 from app.models.instrument_models import Instrument

@@ -3,7 +3,7 @@ from typing import Optional
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import DuplicateException, NotFoundException
+from app.auth.exceptions import DuplicateException, NotFoundException
 from app.models.instrument_models import Instrument, Autoclave
 from app.schemas.instrument_schemas import (
     AutoclaveCreate,

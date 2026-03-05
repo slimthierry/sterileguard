@@ -4,8 +4,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config.settings import settings
-from app.core.exceptions import NotFoundException, SterileGuardException
-from app.core.security import create_access_token, get_password_hash, verify_password
+from app.auth.exceptions import NotFoundException, SterileGuardException
+from app.auth.security import create_access_token, get_password_hash, verify_password
 from app.models.user_models import User
 from app.schemas.auth_schemas import LoginRequest, LoginResponse
 from app.schemas.user_schemas import UserCreate, UserResponse

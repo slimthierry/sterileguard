@@ -5,8 +5,8 @@ from fastapi import Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config.database import async_session_factory
-from app.core.audit import create_audit_log
-from app.core.security import decode_access_token
+from app.auth.audit import create_audit_log
+from app.auth.security import decode_access_token
 
 
 class AuditMiddleware(BaseHTTPMiddleware):
